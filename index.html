@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script type="module" src="/hkid-web/analytics.js" data-google-tag-src="https://www.googletagmanager.com/gtm.js?id=GTM-MTSLZZ7V"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Hong Kong Identity Card Checker &amp; Generator</title>
+  <meta name="description" content="Generate sample Hong Kong ID details. Check a number’s format and check digit, card symbols and registration dates in your browser without uploading personal data.">
+  <link rel="canonical" href="https://wal-n.github.io/hkid-web/">
+  <link rel="alternate" hreflang="en" href="https://wal-n.github.io/hkid-web/">
+  <link rel="alternate" hreflang="zh-HK" href="https://wal-n.github.io/hkid-web/zh-hk/">
+  <link rel="alternate" hreflang="x-default" href="https://wal-n.github.io/hkid-web/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/hkid-web/styles.css?v=site">
+  <script type="module" src="/hkid-web/app.js?v=site"></script>
+</head>
+<body data-mode="generate">
+  <div id="top-edge" aria-hidden="true"></div>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M5.5 10h13m-13 4.5h6"/></symbol>
+    <symbol id="icon-generate" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="7.5" width="12" height="13.5" rx="2.5"/><path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 1 0 .2 8M20 3v5h-5"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3m-3.5 5v2"/></symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="icon-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="icon-failed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.5m3 0h.5m3 0h.5m3 0h.5M6 12h.5m3 0h.5m3 0h.5m3 0h.5M8.5 15h7"/></symbol>
+    <symbol id="icon-checklist" viewBox="0 0 24 24"><path d="m2.5 7 2 2 4-5m2.5 3h10m-18.5 9 2 2 4-5m2.5 3h10"/></symbol>
+  </svg>
+
+  <div class="tool-backdrop">
+    <header class="toolbar layout">
+      <div class="brand" aria-label="HKID">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-card"/></svg></span>
+        <span>HKID</span>
+      </div>
+      <div class="tabs glass-segments" role="tablist" aria-label="Tools">
+        <button type="button" role="tab" class="tab glass-segment" id="tab-generate" aria-controls="panel-generate" aria-selected="true" tabindex="0">
+          <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-generate"/></svg><span data-i18n="generate">Generate</span></span>
+        </button>
+        <button type="button" role="tab" class="tab glass-segment" id="tab-validate" aria-controls="panel-validate" aria-selected="false" tabindex="-1">
+          <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-i18n="validate">Validate</span></span>
+        </button>
+      </div>
+      <a id="locale-switch" class="locale glass-button" href="/hkid-web/zh-hk/" lang="zh-HK" hreflang="zh-HK" aria-label="切換至繁中">
+        <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg><span data-i18n="language">繁中</span>
+      </a>
+    </header>
+
+    <main class="layout">
+      <div id="tool-card" class="surface">
+        <section id="panel-generate" role="tabpanel" aria-labelledby="tab-generate">
+          <h1 data-i18n="sample">Sample Hong Kong ID details</h1>
+          <div id="generate-status" class="generate-status">
+            <noscript><p>Please enable JavaScript to generate or check an HKID number.</p></noscript>
+            <div id="core-status" class="core-status" role="status" hidden>
+              <span id="core-message" data-i18n="loading">Loading…</span>
+              <button id="retry-core" class="action" type="button" hidden><span data-i18n="retry">Retry</span></button>
+            </div>
+            <p id="copy-hint" hidden data-i18n="tapToCopy">Tap a value to copy</p>
+          </div>
+          <div id="sample-content" inert>
+            <button type="button" class="number-card" data-copy="number">
+              <span class="field-label" data-i18n="number">HKID number</span>
+              <span class="number-value" data-value data-nosnippet></span>
+              <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+              <span class="copy-feedback" aria-hidden="true" hidden></span>
+            </button>
+
+            <div class="field-grid">
+              <button type="button" class="field" data-copy="chineseName">
+                <span class="field-label" data-i18n="chineseName">Chinese name</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="englishName">
+                <span class="field-label" data-i18n="englishName">English name</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="birthDate">
+                <span class="field-label"><span data-i18n="birthDate">Date of birth</span><span data-format="dd-mm-yyyy"> (dd-mm-yyyy)</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="sex">
+                <span class="field-label" data-i18n="sex">Sex</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="commercialCodes">
+                <span class="field-label" data-i18n="commercialCodes">Commercial codes</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="symbols">
+                <span class="field-label" data-i18n="symbols">Card symbols</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="firstRegistration">
+                <span class="field-label"><span data-i18n="firstRegistration">First registration</span><span data-format="mm-yy"> (mm-yy)</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="registrationDate">
+                <span class="field-label"><span data-i18n="registrationDate">Date of registration</span><span data-format="dd-mm-yy"> (dd-mm-yy)</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+            </div>
+
+            <button type="button" class="summary" data-copy="summary">
+              <span class="field-label" data-i18n="summary">Holder summary</span>
+              <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+              <span class="summary-value" data-value data-nosnippet><span data-locale-text></span></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+            </button>
+            <p class="notice" data-i18n="notice">This sample is for testing only. The generated details may match those on someone’s real Hong Kong identity card.</p>
+            <div class="generate-actions">
+              <button type="button" class="action glass-button" id="regenerate" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg><span data-i18n="regenerate">Regenerate</span>
+              </button>
+            </div>
+          </div>
+          <details id="generation-history">
+            <summary><span data-history-i18n="title">Generation history</span> <span id="history-count"></span></summary>
+            <div id="history-body">
+              <p class="history-note" data-history-i18n="storageNote">Samples are saved in this browser. Clearing this site’s data also clears the history.</p>
+              <div class="history-actions">
+                <button type="button" id="history-download-csv" data-history-i18n="downloadCsv" disabled>Download CSV</button>
+                <button type="button" id="history-download-xlsx" data-history-i18n="downloadXlsx" disabled>Download Excel (.xlsx)</button>
+                <button type="button" id="history-clear" data-history-i18n="clear" disabled>Clear all history</button>
+              </div>
+              <p id="history-status" role="status"></p>
+              <ol id="history-entries" role="list"></ol>
+              <button type="button" id="history-more" data-history-i18n="more" hidden>Show more</button>
+              <p id="history-limit" class="history-note history-actions" hidden>
+                <span data-history-i18n="limitNote">Showing the latest 100 samples. Download the full history to see older samples.</span>
+                <button type="button" id="history-jump-to-download" data-history-i18n="goToDownloads">Go to downloads</button>
+              </p>
+            </div>
+          </details>
+          <p id="history-save-status" role="status"></p>
+          <dialog id="history-clear-dialog" aria-labelledby="history-clear-title" aria-describedby="history-clear-description">
+            <h2 id="history-clear-title" data-history-i18n="clearTitle">Clear all generation history?</h2>
+            <p id="history-clear-description"></p>
+            <form method="dialog" class="history-actions">
+              <button type="submit" value="cancel" data-history-i18n="cancel" autofocus>Cancel</button>
+              <button type="submit" value="clear" data-history-i18n="confirmClear">Clear history</button>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="validation-panel" id="panel-validate" role="tabpanel" aria-labelledby="tab-validate" data-scope="full" hidden>
+          <h1 id="card-form-heading" data-card-i18n="heading">Check identity card details</h1>
+          <div class="validation-options">
+            <div class="check-scope glass-segments" role="group" data-card-aria="scope" aria-label="Check scope">
+              <button type="button" class="glass-segment" data-check-scope="full" aria-pressed="true" aria-controls="card-details-form card-findings">
+                <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-card"/></svg><span data-card-i18n="whole">Whole card</span></span>
+              </button>
+              <button type="button" class="glass-segment" data-check-scope="quick" aria-pressed="false" aria-controls="validation-form validation-result">
+                <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-card-i18n="numberOnly">Number only</span></span>
+              </button>
+            </div>
+            <span class="on-device"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span data-card-i18n="onDevice">Your entries stay on this device and are never uploaded</span></span>
+          </div>
+          <p class="validation-intro" data-scope-only="full" data-card-i18n="intro">Checks the format and consistency of the details you enter.</p>
+          <p class="validation-intro" data-scope-only="quick" data-card-i18n="numberIntro">Checks the number format and check digit.</p>
+          <div id="validate-status"></div>
+          <div class="validation-workspace">
+            <form id="card-details-form" data-scope-only="full" novalidate autocomplete="off" spellcheck="false" aria-labelledby="card-form-heading">
+              <div class="card-fields">
+                <label><span data-card-i18n="chinese">Chinese name</span><input name="chinese" placeholder="e.g. 陳大文" data-example="陳大文"></label>
+                <label><span data-card-i18n="english">English name</span><input name="english" placeholder="e.g. CHAN, TAI MAN" data-example="CHAN, TAI MAN" spellcheck="false"></label>
+                <label><span data-card-i18n="codes">Chinese commercial codes</span><input name="codes" placeholder="e.g. 7115 1129 2429" data-example="7115 1129 2429" aria-describedby="card-codes-hint" spellcheck="false"></label>
+                <span hidden id="card-codes-hint" data-card-i18n="codesHint">4 digits per group, separated by spaces</span>
+                <div class="card-date">
+                  <div class="card-date-heading">
+                    <label for="card-birth" data-card-i18n="birth">Date of birth</label>
+                    <details class="birth-format-help">
+                      <summary data-card-aria="birthFormats" aria-label="Date of birth formats">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+                      </summary>
+                      <p class="date-hint" id="birth-format-hint"><span data-card-i18n="birthHint">You can also enter the month and year, or just the year.</span></p>
+                    </details>
+                  </div>
+                  <div class="date-entry">
+                    <input id="card-birth" name="birth" placeholder="e.g. 15-01-1990" data-example="15-01-1990" aria-describedby="card-birth-format birth-format-hint">
+                    <span class="date-format" id="card-birth-format" data-card-i18n="birthFormat">DD-MM-YYYY, e.g. 15-01-1990</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="date" data-card-picker="birth" data-card-aria="pickBirth" aria-label="Choose date of birth">
+                    </span>
+                    <label class="date-manual" for="card-birth" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <div class="card-symbol-row card-wide">
+                  <label><span data-card-i18n="symbols">Card symbols</span><textarea name="symbols" rows="1" placeholder="e.g. ***AZ" data-example="***AZ" spellcheck="false" autocapitalize="characters"></textarea></label>
+                  <label hidden><span data-card-i18n="kind">Card type</span><select name="kind" disabled><option value="" data-card-i18n="typePrompt">Select the card type</option><option value="permanent" data-card-i18n="permanent">Hong Kong permanent identity card</option><option value="resident" data-card-i18n="resident">Hong Kong identity card</option></select></label>
+                </div>
+                <div class="card-date">
+                  <label for="card-first" data-card-i18n="first">First registration</label>
+                  <div class="date-entry">
+                    <input id="card-first" name="first" placeholder="e.g. 06-01" data-example="06-01" aria-describedby="card-first-format">
+                    <span class="date-format" id="card-first-format" data-card-i18n="firstFormat">MM-YY, e.g. 06-01</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="month" min="1949-01" data-card-picker="first" data-card-aria="pickFirst" aria-label="Choose first registration month">
+                    </span>
+                    <label class="date-manual" for="card-first" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <div class="card-date">
+                  <label for="card-issued" data-card-i18n="issued">Date of registration</label>
+                  <div class="date-entry">
+                    <input id="card-issued" name="issued" placeholder="e.g. 01-06-20" data-example="01-06-20" aria-describedby="card-issued-format">
+                    <span class="date-format" id="card-issued-format" data-card-i18n="issuedFormat">DD-MM-YY, e.g. 01-06-20</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="date" min="1949-01-01" data-card-picker="issued" data-card-aria="pickIssued" aria-label="Choose this card’s registration date">
+                    </span>
+                    <label class="date-manual" for="card-issued" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <label><span data-card-i18n="number">HKID number</span><textarea name="number" id="card-number" class="card-number" rows="1" wrap="off" placeholder="e.g. A123456(3) / A1234563" data-example="A123456(3) / A1234563" spellcheck="false" autocapitalize="characters" enterkeyhint="go"></textarea></label>
+              </div>
+              <div class="validation-actions">
+                <button type="submit" class="action glass-button" id="card-submit" disabled><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-card-i18n="submit">Check details</span></button>
+                <button type="button" class="card-clear" id="card-clear" hidden><span data-card-i18n="clear">Clear</span></button>
+              </div>
+            </form>
+            <form id="validation-form" data-scope-only="quick" novalidate autocomplete="off">
+              <div class="quick-number-heading">
+                <span class="quick-label" id="quick-number-label" data-i18n="enterNumber">Enter a Hong Kong ID number</span>
+                <button type="button" class="quick-method-toggle" id="number-method-toggle" aria-controls="quick-whole quick-parts"><span data-i18n="partsMethod">Enter separately</span></button>
+              </div>
+              <div id="quick-number-fields">
+                <div id="quick-whole">
+                  <div class="input-wrap">
+                    <textarea id="number-input" aria-labelledby="quick-number-label" aria-describedby="quick-number-example" rows="1" wrap="off" placeholder="e.g. A123456(3) / A1234563" data-example="A123456(3) / A1234563" spellcheck="false" autocapitalize="characters" autocomplete="off" enterkeyhint="go"></textarea>
+                    <button type="button" id="clear-input" class="clear-input" aria-label="Clear number" hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-cross"/></svg>
+                    </button>
+                  </div>
+                  <span hidden id="quick-number-example" data-card-i18n="numberFormats">e.g. A123456(3) or A1234563</span>
+                </div>
+                <div id="quick-parts" class="card-fields" hidden>
+                  <label><span data-i18n="numberBody">Number body</span><textarea id="number-body" rows="1" wrap="off" placeholder="e.g. A123456" data-example="A123456" spellcheck="false" autocapitalize="characters" enterkeyhint="next"></textarea></label>
+                  <label><span data-i18n="checkDigit">Check digit</span><textarea id="number-digit" rows="1" wrap="off" placeholder="e.g. 3" data-example="3" spellcheck="false" autocapitalize="characters" enterkeyhint="go"></textarea></label>
+                </div>
+              </div>
+              <div class="validation-actions">
+                <button id="check-number" type="submit" class="action glass-button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-i18n="check">Check</span>
+                </button>
+              </div>
+            </form>
+            <aside class="result-column" aria-labelledby="check-results-heading">
+              <h2 id="check-results-heading"><svg class="icon" aria-hidden="true"><use href="#icon-checklist"/></svg><span data-card-i18n="results">Check results</span></h2>
+              <p id="card-pending" class="result-message"><svg class="icon result-mark" data-result-kind="waiting" aria-hidden="true"><use href="#icon-info"/></svg><span data-card-i18n="waitingHint">Run a check to see the results here.</span></p>
+              <p id="card-error" class="result-message" data-scope-only="full" role="alert" hidden><svg class="icon result-mark" aria-hidden="true"><use/></svg><span data-locale-text></span></p>
+              <div id="card-findings" data-scope-only="full" hidden></div>
+              <div id="validation-result" class="result-message" data-scope-only="quick" hidden>
+                <svg class="icon result-mark" aria-hidden="true"><use/></svg>
+                <div><h3 id="result-title" data-locale-text></h3><p id="result-detail" data-locale-text hidden></p></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-stats layout">
+    <p class="stats-totals" id="stats-totals">
+      <span id="stats-visitors" data-i18n="visitorsPending">Visitors: —</span>
+      <span class="stats-separator" aria-hidden="true">·</span>
+      <span id="stats-generated" data-i18n="generatedPending">HKIDs generated: —</span>
+      <span class="stats-meta">
+        <span aria-hidden="true">|</span>
+        <a class="github-link" href="https://github.com/Wal-N/hkid-web">
+          <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+          <span data-i18n="feedbackLink">Feedback &amp; bug reports</span>
+        </a>
+      </span>
+    </p>
+    <details id="privacy">
+      <summary><span data-i18n="privacy">Privacy and analytics</span></summary>
+      <div class="privacy-body">
+      <p data-i18n="privacyLocal">Generated samples are saved in this browser. Details you enter for validation stay in memory while the page is open. Neither is uploaded.</p>
+      <p data-i18n="privacyAnalytics">This site uses Google Analytics 4 to count page views and generated samples. Google may use cookies to estimate how many people visit.</p>
+        <p><a href="https://policies.google.com/technologies/partner-sites" data-i18n="privacyLink">How Google uses data from partner sites</a></p>
+      </div>
+    </details>
+  </footer>
+  <div id="live-feedback" class="sr-only" role="status" aria-atomic="true"></div>
+</body>
+</html>

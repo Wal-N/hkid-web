@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <script type="module" src="/hkid-web/analytics.js" data-google-tag-src="https://www.googletagmanager.com/gtm.js?id=GTM-MTSLZZ7V"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>香港身份證號碼驗證及生成器</title>
+  <meta name="description" content="生成香港身份證測試資料，亦可在瀏覽器內安全核對號碼格式、校驗碼、證件符號及登記日期，毋須上傳個人資料。">
+  <link rel="canonical" href="https://wal-n.github.io/hkid-web/zh-hk/">
+  <link rel="alternate" hreflang="en" href="https://wal-n.github.io/hkid-web/">
+  <link rel="alternate" hreflang="zh-HK" href="https://wal-n.github.io/hkid-web/zh-hk/">
+  <link rel="alternate" hreflang="x-default" href="https://wal-n.github.io/hkid-web/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/hkid-web/styles.css?v=site">
+  <script type="module" src="/hkid-web/app.js?v=site"></script>
+</head>
+<body data-mode="generate">
+  <div id="top-edge" aria-hidden="true"></div>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M5.5 10h13m-13 4.5h6"/></symbol>
+    <symbol id="icon-generate" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="7.5" width="12" height="13.5" rx="2.5"/><path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 1 0 .2 8M20 3v5h-5"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3m-3.5 5v2"/></symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="icon-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="icon-failed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.5m3 0h.5m3 0h.5m3 0h.5M6 12h.5m3 0h.5m3 0h.5m3 0h.5M8.5 15h7"/></symbol>
+    <symbol id="icon-checklist" viewBox="0 0 24 24"><path d="m2.5 7 2 2 4-5m2.5 3h10m-18.5 9 2 2 4-5m2.5 3h10"/></symbol>
+  </svg>
+
+  <div class="tool-backdrop">
+    <header class="toolbar layout">
+      <div class="brand" aria-label="HKID">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-card"/></svg></span>
+        <span>HKID</span>
+      </div>
+      <div class="tabs glass-segments" role="tablist" aria-label="工具">
+        <button type="button" role="tab" class="tab glass-segment" id="tab-generate" aria-controls="panel-generate" aria-selected="true" tabindex="0">
+          <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-generate"/></svg><span data-i18n="generate">生成</span></span>
+        </button>
+        <button type="button" role="tab" class="tab glass-segment" id="tab-validate" aria-controls="panel-validate" aria-selected="false" tabindex="-1">
+          <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-i18n="validate">驗證</span></span>
+        </button>
+      </div>
+      <a id="locale-switch" class="locale glass-button" href="/hkid-web/" lang="en" hreflang="en" aria-label="Switch to English">
+        <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg><span data-i18n="language">English</span>
+      </a>
+    </header>
+
+    <main class="layout">
+      <div id="tool-card" class="surface">
+        <section id="panel-generate" role="tabpanel" aria-labelledby="tab-generate">
+          <h1 data-i18n="sample">香港身份證資料範例</h1>
+          <div id="generate-status" class="generate-status">
+            <noscript><p>請啟用 JavaScript 以生成或驗證香港身份證號碼。</p></noscript>
+            <div id="core-status" class="core-status" role="status" hidden>
+              <span id="core-message" data-i18n="loading">載入中…</span>
+              <button id="retry-core" class="action" type="button" hidden><span data-i18n="retry">再試</span></button>
+            </div>
+            <p id="copy-hint" hidden data-i18n="tapToCopy">點按資料即可複製</p>
+          </div>
+          <div id="sample-content" inert>
+            <button type="button" class="number-card" data-copy="number">
+              <span class="field-label" data-i18n="number">身份證號碼</span>
+              <span class="number-value" data-value data-nosnippet></span>
+              <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+              <span class="copy-feedback" aria-hidden="true" hidden></span>
+            </button>
+
+            <div class="field-grid">
+              <button type="button" class="field" data-copy="chineseName">
+                <span class="field-label" data-i18n="chineseName">中文姓名</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="englishName">
+                <span class="field-label" data-i18n="englishName">英文姓名</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="birthDate">
+                <span class="field-label"><span data-i18n="birthDate">出生日期</span><span data-format="dd-mm-yyyy">（日-月-年）</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="sex">
+                <span class="field-label" data-i18n="sex">性別</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="commercialCodes">
+                <span class="field-label" data-i18n="commercialCodes">中文電碼</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="symbols">
+                <span class="field-label" data-i18n="symbols">證件符號</span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="firstRegistration">
+                <span class="field-label"><span data-i18n="firstRegistration">首次登記年月</span><span data-format="mm-yy">（月-年）</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="field" data-copy="registrationDate">
+                <span class="field-label"><span data-i18n="registrationDate">登記日期</span><span data-format="dd-mm-yy">（日-月-年）</span></span>
+                <span class="field-value" data-value data-nosnippet></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+              </button>
+            </div>
+
+            <button type="button" class="summary" data-copy="summary">
+              <span class="field-label" data-i18n="summary">持有人摘要</span>
+              <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"/></svg>
+              <span class="summary-value" data-value data-nosnippet><span data-locale-text></span></span><span class="copy-feedback" aria-hidden="true" hidden></span>
+            </button>
+            <p class="notice" data-i18n="notice">範例資料只供測試。生成資料可能與他人的真實身份證相同。</p>
+            <div class="generate-actions">
+              <button type="button" class="action glass-button" id="regenerate" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg><span data-i18n="regenerate">再生成</span>
+              </button>
+            </div>
+          </div>
+          <details id="generation-history">
+            <summary><span data-history-i18n="title">生成歷史</span> <span id="history-count"></span></summary>
+            <div id="history-body">
+              <p class="history-note" data-history-i18n="storageNote">樣本儲存在此瀏覽器。清除本網站的資料時，生成歷史也會一併清除。</p>
+              <div class="history-actions">
+                <button type="button" id="history-download-csv" data-history-i18n="downloadCsv" disabled>下載 CSV</button>
+                <button type="button" id="history-download-xlsx" data-history-i18n="downloadXlsx" disabled>下載 Excel (.xlsx)</button>
+                <button type="button" id="history-clear" data-history-i18n="clear" disabled>清除全部歷史</button>
+              </div>
+              <p id="history-status" role="status"></p>
+              <ol id="history-entries" role="list"></ol>
+              <button type="button" id="history-more" data-history-i18n="more" hidden>顯示更多</button>
+              <p id="history-limit" class="history-note history-actions" hidden>
+                <span data-history-i18n="limitNote">已顯示最新 100 筆樣本。下載完整歷史即可查看較早的樣本。</span>
+                <button type="button" id="history-jump-to-download" data-history-i18n="goToDownloads">前往下載</button>
+              </p>
+            </div>
+          </details>
+          <p id="history-save-status" role="status"></p>
+          <dialog id="history-clear-dialog" aria-labelledby="history-clear-title" aria-describedby="history-clear-description">
+            <h2 id="history-clear-title" data-history-i18n="clearTitle">清除全部生成歷史？</h2>
+            <p id="history-clear-description"></p>
+            <form method="dialog" class="history-actions">
+              <button type="submit" value="cancel" data-history-i18n="cancel" autofocus>取消</button>
+              <button type="submit" value="clear" data-history-i18n="confirmClear">清除歷史</button>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="validation-panel" id="panel-validate" role="tabpanel" aria-labelledby="tab-validate" data-scope="full" hidden>
+          <h1 id="card-form-heading" data-card-i18n="heading">核對身份證資料</h1>
+          <div class="validation-options">
+            <div class="check-scope glass-segments" role="group" data-card-aria="scope" aria-label="核對範圍">
+              <button type="button" class="glass-segment" data-check-scope="full" aria-pressed="true" aria-controls="card-details-form card-findings">
+                <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-card"/></svg><span data-card-i18n="whole">整張證件</span></span>
+              </button>
+              <button type="button" class="glass-segment" data-check-scope="quick" aria-pressed="false" aria-controls="validation-form validation-result">
+                <span class="segment-face"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-card-i18n="numberOnly">只查號碼</span></span>
+              </button>
+            </div>
+            <span class="on-device"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span data-card-i18n="onDevice">資料僅在本機核對，不會上傳</span></span>
+          </div>
+          <p class="validation-intro" data-scope-only="full" data-card-i18n="intro">檢查輸入資料的格式及一致性</p>
+          <p class="validation-intro" data-scope-only="quick" data-card-i18n="numberIntro">檢查號碼格式及校驗碼</p>
+          <div id="validate-status"></div>
+          <div class="validation-workspace">
+            <form id="card-details-form" data-scope-only="full" novalidate autocomplete="off" spellcheck="false" aria-labelledby="card-form-heading">
+              <div class="card-fields">
+                <label><span data-card-i18n="chinese">中文姓名</span><input name="chinese" placeholder="例：陳大文" data-example="陳大文"></label>
+                <label><span data-card-i18n="english">英文姓名</span><input name="english" placeholder="例：CHAN, TAI MAN" data-example="CHAN, TAI MAN" spellcheck="false"></label>
+                <label><span data-card-i18n="codes">中文姓名電碼</span><input name="codes" placeholder="例：7115 1129 2429" data-example="7115 1129 2429" aria-describedby="card-codes-hint" spellcheck="false"></label>
+                <span hidden id="card-codes-hint" data-card-i18n="codesHint">每組 4 位數字，以空格分隔</span>
+                <div class="card-date">
+                  <div class="card-date-heading">
+                    <label for="card-birth" data-card-i18n="birth">出生日期</label>
+                    <details class="birth-format-help">
+                      <summary data-card-aria="birthFormats" aria-label="出生日期格式">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+                      </summary>
+                      <p class="date-hint" id="birth-format-hint"><span data-card-i18n="birthHint">亦可只填月-年或年份。</span></p>
+                    </details>
+                  </div>
+                  <div class="date-entry">
+                    <input id="card-birth" name="birth" placeholder="例：15-01-1990" data-example="15-01-1990" aria-describedby="card-birth-format birth-format-hint">
+                    <span class="date-format" id="card-birth-format" data-card-i18n="birthFormat">日-月-年，例：15-01-1990</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="date" data-card-picker="birth" data-card-aria="pickBirth" aria-label="選擇出生日期">
+                    </span>
+                    <label class="date-manual" for="card-birth" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <div class="card-symbol-row card-wide">
+                  <label><span data-card-i18n="symbols">證件符號</span><textarea name="symbols" rows="1" placeholder="例：***AZ" data-example="***AZ" spellcheck="false" autocapitalize="characters"></textarea></label>
+                  <label hidden><span data-card-i18n="kind">卡種</span><select name="kind" disabled><option value="" data-card-i18n="typePrompt">選擇卡種</option><option value="permanent" data-card-i18n="permanent">香港永久性居民身份證</option><option value="resident" data-card-i18n="resident">香港居民身份證</option></select></label>
+                </div>
+                <div class="card-date">
+                  <label for="card-first" data-card-i18n="first">首次登記年月</label>
+                  <div class="date-entry">
+                    <input id="card-first" name="first" placeholder="例：06-01" data-example="06-01" aria-describedby="card-first-format">
+                    <span class="date-format" id="card-first-format" data-card-i18n="firstFormat">月-年，例：06-01</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="month" min="1949-01" data-card-picker="first" data-card-aria="pickFirst" aria-label="選擇首次登記年月">
+                    </span>
+                    <label class="date-manual" for="card-first" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <div class="card-date">
+                  <label for="card-issued" data-card-i18n="issued">本證登記日期</label>
+                  <div class="date-entry">
+                    <input id="card-issued" name="issued" placeholder="例：01-06-20" data-example="01-06-20" aria-describedby="card-issued-format">
+                    <span class="date-format" id="card-issued-format" data-card-i18n="issuedFormat">日-月-年，例：01-06-20</span>
+                    <span class="date-pick" data-picker-control hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                      <input type="date" min="1949-01-01" data-card-picker="issued" data-card-aria="pickIssued" aria-label="選擇本證登記日期">
+                    </span>
+                    <label class="date-manual" for="card-issued" aria-hidden="true"><svg class="icon"><use href="#icon-keyboard"/></svg></label>
+                  </div>
+                </div>
+                <label><span data-card-i18n="number">身份證號碼</span><textarea name="number" id="card-number" class="card-number" rows="1" wrap="off" placeholder="例：A123456(3) / A1234563" data-example="A123456(3) / A1234563" spellcheck="false" autocapitalize="characters" enterkeyhint="go"></textarea></label>
+              </div>
+              <div class="validation-actions">
+                <button type="submit" class="action glass-button" id="card-submit" disabled><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-card-i18n="submit">核對資料</span></button>
+                <button type="button" class="card-clear" id="card-clear" hidden><span data-card-i18n="clear">清除</span></button>
+              </div>
+            </form>
+            <form id="validation-form" data-scope-only="quick" novalidate autocomplete="off">
+              <div class="quick-number-heading">
+                <span class="quick-label" id="quick-number-label" data-i18n="enterNumber">輸入香港身份證號碼</span>
+                <button type="button" class="quick-method-toggle" id="number-method-toggle" aria-controls="quick-whole quick-parts"><span data-i18n="partsMethod">分開輸入</span></button>
+              </div>
+              <div id="quick-number-fields">
+                <div id="quick-whole">
+                  <div class="input-wrap">
+                    <textarea id="number-input" aria-labelledby="quick-number-label" aria-describedby="quick-number-example" rows="1" wrap="off" placeholder="例：A123456(3) / A1234563" data-example="A123456(3) / A1234563" spellcheck="false" autocapitalize="characters" autocomplete="off" enterkeyhint="go"></textarea>
+                    <button type="button" id="clear-input" class="clear-input" aria-label="清除號碼" hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-cross"/></svg>
+                    </button>
+                  </div>
+                  <span hidden id="quick-number-example" data-card-i18n="numberFormats">例：A123456(3) 或 A1234563</span>
+                </div>
+                <div id="quick-parts" class="card-fields" hidden>
+                  <label><span data-i18n="numberBody">號碼主體</span><textarea id="number-body" rows="1" wrap="off" placeholder="例：A123456" data-example="A123456" spellcheck="false" autocapitalize="characters" enterkeyhint="next"></textarea></label>
+                  <label><span data-i18n="checkDigit">校驗碼</span><textarea id="number-digit" rows="1" wrap="off" placeholder="例：3" data-example="3" spellcheck="false" autocapitalize="characters" enterkeyhint="go"></textarea></label>
+                </div>
+              </div>
+              <div class="validation-actions">
+                <button id="check-number" type="submit" class="action glass-button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span data-i18n="check">核對號碼</span>
+                </button>
+              </div>
+            </form>
+            <aside class="result-column" aria-labelledby="check-results-heading">
+              <h2 id="check-results-heading"><svg class="icon" aria-hidden="true"><use href="#icon-checklist"/></svg><span data-card-i18n="results">核對結果</span></h2>
+              <p id="card-pending" class="result-message"><svg class="icon result-mark" data-result-kind="waiting" aria-hidden="true"><use href="#icon-info"/></svg><span data-card-i18n="waitingHint">提交核對後即可查看結果。</span></p>
+              <p id="card-error" class="result-message" data-scope-only="full" role="alert" hidden><svg class="icon result-mark" aria-hidden="true"><use/></svg><span data-locale-text></span></p>
+              <div id="card-findings" data-scope-only="full" hidden></div>
+              <div id="validation-result" class="result-message" data-scope-only="quick" hidden>
+                <svg class="icon result-mark" aria-hidden="true"><use/></svg>
+                <div><h3 id="result-title" data-locale-text></h3><p id="result-detail" data-locale-text hidden></p></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-stats layout">
+    <p class="stats-totals" id="stats-totals">
+      <span id="stats-visitors" data-i18n="visitorsPending">累計訪客 — 人</span>
+      <span class="stats-separator" aria-hidden="true">·</span>
+      <span id="stats-generated" data-i18n="generatedPending">已生成 — 筆 HKID</span>
+      <span class="stats-meta">
+        <span aria-hidden="true">|</span>
+        <a class="github-link" href="https://github.com/Wal-N/hkid-web">
+          <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+          <span data-i18n="feedbackLink">建議及問題回報</span>
+        </a>
+      </span>
+    </p>
+    <details id="privacy">
+      <summary><span data-i18n="privacy">私隱及用量統計</span></summary>
+      <div class="privacy-body">
+      <p data-i18n="privacyLocal">生成的樣本會儲存在此瀏覽器。你輸入作驗證的資料只會暫存在記憶體中。兩者均不會上傳。</p>
+      <p data-i18n="privacyAnalytics">本網站使用 Google Analytics 4 統計網頁瀏覽次數和樣本生成次數。Google 可能會使用 Cookie 估算訪客人數。</p>
+        <p><a href="https://policies.google.com/technologies/partner-sites" data-i18n="privacyLink">Google 如何使用來自合作夥伴網站的資料</a></p>
+      </div>
+    </details>
+  </footer>
+  <div id="live-feedback" class="sr-only" role="status" aria-atomic="true"></div>
+</body>
+</html>
