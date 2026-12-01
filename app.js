@@ -778,7 +778,7 @@ byId('clear-input').addEventListener('click', () => {
 });
 
 renderLocale();
-import('./stats.js').then(module => {
+import('./stats.js?v=site').then(module => {
   publicStats = module;
   module.renderStats(locale);
   return module.loadStats();

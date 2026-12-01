@@ -1,9 +1,9 @@
-name: Update usage statistics every 30 minutes
+name: Update usage statistics hourly
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '17 * * * *'
 
 permissions: {}
 
@@ -68,27 +68,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      updated: ${{ steps.snapshot.outputs.updated }}
     steps:
       - uses: actions/checkout@v6
       - name: Store public totals on the usage-stats branch
-        id: snapshot
         env:
           TOTALS: ${{ needs.report.outputs.totals }}
           GA4_REPORT_STARTED_AT: ${{ needs.report.outputs.started_at }}
-        run: |
-          updated=$(printf '%s' "$TOTALS" | node scripts/stats-branch.mjs store)
-          echo "updated=$updated" >> "$GITHUB_OUTPUT"
-
-  publish:
-    needs: store
-    if: needs.store.outputs.updated == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Publish the new report with the latest version of the site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        run: printf '%s' "$TOTALS" | node scripts/stats-branch.mjs store

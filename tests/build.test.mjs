@@ -63,7 +63,7 @@ test('built entry pages and checker imports share a stable asset version', async
   const references = [
     ['index.html', ['/hkid-web/styles.css', '/hkid-web/app.js']],
     ['zh-hk/index.html', ['/hkid-web/styles.css', '/hkid-web/app.js']],
-    ['app.js', ['./card-validation.js', './public/core/card-check.js', './generation-history.js']],
+    ['app.js', ['./card-validation.js', './public/core/card-check.js', './generation-history.js', './stats.js']],
     ['generation-history.js', ['./generation-history-store.js', './generation-history-export.js']],
   ];
   let version;

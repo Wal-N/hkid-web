@@ -9,7 +9,7 @@ on:
 
 permissions: {}
 
-# Hold the lock from the snapshot read through the completed Pages deployment.
+# Keep site deployments in order.
 concurrency:
   group: hkid-site-${{ github.ref }}
   cancel-in-progress: false
@@ -38,8 +38,9 @@ jobs:
         env:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
         run: npm run build -- "$RUNNER_TEMP/site"
-      - name: Include the last successful statistics report
+      - name: Include a fallback statistics snapshot
         if: env.PUBLISH_SITE == 'true'
+        continue-on-error: true
         run: node scripts/stats-branch.mjs restore "$RUNNER_TEMP/site/stats.json"
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Exercise the built site in all three browser engines

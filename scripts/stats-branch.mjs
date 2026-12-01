@@ -47,7 +47,7 @@ function store(stats, previous) {
   ]);
   // A non-fast-forward push fails safely if another writer has advanced the branch.
   git(['push', '--quiet', 'origin', commit + ':' + ref]);
-  // An unchanged observation advances the query timestamp without republishing the site.
+  // Even unchanged totals advance the query timestamp.
   return changed;
 }
 

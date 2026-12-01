@@ -1,4 +1,5 @@
 let snapshot = null;
+const liveStatsUrl = 'https://raw.githubusercontent.com/Wal-N/hkid-web/refs/heads/usage-stats/stats.json';
 
 export function parseStats(data) {
   if (!data) return null;
@@ -28,17 +29,28 @@ export function renderStats(locale) {
   generatedLabel.title = delayNotice;
 }
 
-export async function loadStats() {
+async function fetchStats(url, mode) {
   try {
-    const response = await fetch(new URL('./stats.json', import.meta.url), {
-      mode: 'same-origin', credentials: 'omit', cache: 'no-cache',
+    const response = await fetch(url, {
+      mode, credentials: 'omit', cache: 'no-cache', referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout?.(5000),
     });
-    if (!response.ok) return;
-    const fresh = parseStats(await response.json());
-    if (!fresh) return;
-    snapshot = fresh;
-    renderStats(document.documentElement.lang);
+    return response.ok ? parseStats(await response.json()) : null;
   } catch {
-    // The last published totals can be unavailable while the rest of the site works offline.
+    return null;
   }
+}
+
+export async function loadStats() {
+  const fallback = fetchStats(new URL('./stats.json', import.meta.url), 'same-origin');
+  const onPublicSite = location.origin === 'https://wal-n.github.io' && location.pathname.startsWith('/hkid-web/');
+  const [published, live] = await Promise.all([
+    fallback,
+    onPublicSite ? fetchStats(liveStatsUrl, 'cors') : null,
+  ]);
+  // On the same date GA4 can revise counts in either direction.
+  const latest = live && (!published || live.through >= published.through) ? live : published;
+  if (!latest) return;
+  snapshot = latest;
+  renderStats(document.documentElement.lang);
 }
