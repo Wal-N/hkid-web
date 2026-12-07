@@ -1,7 +1,7 @@
 # Browser core
 
 The local site serves the prebuilt files in `public/core/`. HKID Utilities
-1.3.0 performs the generation, strict validation, card formatting and holder
+1.4.0 performs the generation, strict validation, card formatting and holder
 summaries in the browser. The adapter passes the Hong Kong reference date to
 the library's card generator, which uses Web Crypto to initialise its random
 number source.

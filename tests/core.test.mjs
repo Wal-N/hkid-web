@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { before, mock, test } from 'node:test';
-import { loadCore, generateCard, validateNumber, parseSymbols, checkPrintedFields } from '../public/core/api.js';
+import { loadCore, generateCard, validateNumber, completeNumber, parseSymbols, checkPrintedFields, checkPrefixDates } from '../public/core/api.js';
 
-// Unmodified conformance/hkid-number.json from the hkid-utils 1.3.0 release.
+// Unmodified conformance/hkid-number.json from the hkid-utils 1.4.0 release.
 const vectors = JSON.parse(await readFile(new URL('./fixtures/hkid-number.json', import.meta.url), 'utf8'));
 
 before(async () => {
@@ -32,6 +32,19 @@ test('bundled WASM returns strict validation results for all upstream number cas
     assert.deepEqual(validateNumber(input), errors[expectError], id);
   }
   assert.deepEqual(validateNumber('Ａ０００００２（０）'), { status: 'incorrect', digit: 'A' });
+});
+
+test('first-registration advisories follow the upstream first-issue month boundaries', () => {
+  const prefixes = new Set(vectors.firstIssuePrefixCases.flatMap(vector => vector.expectPrefixes));
+  // Upstream exempts L from this advisory because its recorded issue period is incomplete.
+  prefixes.delete('L');
+  for (const prefix of prefixes) {
+    const number = completeNumber(prefix + '123456');
+    for (const { id, month, expectPrefixes } of vectors.firstIssuePrefixCases) {
+      const { firstMismatch } = checkPrefixDates(number, '', '', month);
+      assert.equal(firstMismatch, !expectPrefixes.includes(prefix), id + ': ' + prefix);
+    }
+  }
 });
 
 test('symbol diagnostics identify the character or canonical codes rejected by the parser', () => {

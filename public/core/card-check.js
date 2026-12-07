@@ -52,7 +52,7 @@ const messages = {
   symbolsUnknown: ['issue', '證件符號含有不支援的字元「{value}」。', 'The card symbols contain an unsupported character “{value}”.'],
   symbolsDuplicate: ['issue', '符號 {value} 重複出現。', 'The symbol {value} appears more than once.'],
   symbolsConflict: ['issue', '符號 {value} 與 {prefix} 屬於同一組別，只可使用其中一個。', 'The symbols {value} and {prefix} belong to the same category. Only one can appear.'],
-  prefixBirthDate: ['review', '截至所填出生日期（{value}），「{prefix}」字首已不再用於香港出生登記。', 'By the birth date entered ({value}), the {prefix} series had closed for Hong Kong birth registrations.'],
+  prefixBirthDate: ['review', '根據現有記錄，「{prefix}」字首在所填出生日期（{value}）時已停止編配。', 'According to the available records, the {prefix} prefix was no longer being assigned by the birth date entered ({value}).'],
   prefixFirstDate: ['review', '所填首次登記年月（{value}）不在「{prefix}」字首已知的首次簽發時段內。', 'The first registration month ({value}) falls outside the recorded first-issue period for the {prefix} prefix.'],
   birthFormat: ['issue', '請用「日-月-年」格式，例：15-01-1990。', 'Use DD-MM-YYYY, for example 15-01-1990.'],
   firstFormat: ['issue', '請用「月-年」格式，例：06-01。', 'Use MM-YY, for example 06-01.'],

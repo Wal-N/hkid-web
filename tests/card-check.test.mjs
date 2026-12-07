@@ -16,7 +16,7 @@ const noNumber = () => assert.fail('Number validation called for an empty field'
 const check = values => checkCardDetails(values, { ...core, validateNumber: noNumber }, options);
 const symbolPassed = rows => rows.some(row => row.field === 'symbols' && row.kind === 'ok');
 
-// Unmodified conformance/hkid-symbols.json from the hkid-utils 1.3.0 release.
+// Unmodified conformance/hkid-symbols.json from the hkid-utils 1.4.0 release.
 const symbolVectors = JSON.parse(await readFile(new URL('./fixtures/hkid-symbols.json', import.meta.url), 'utf8'));
 for (const { id, input, expectCanonical } of [...symbolVectors.parseCases, ...symbolVectors.invalidParseCases]) {
   test('whole-card symbol conformance · ' + id, () => {
@@ -182,6 +182,23 @@ test('first-issue series use month overlap and preserve exceptions and unknown p
   assert.equal(dates('F', '').firstMismatch, false);
   assert.equal(dates('L', '1990-02').firstMismatch, false);
   assert.equal(dates('BC', '2021-06').firstMismatch, false);
+});
+
+test('birth-date advisories use the cutoff for the exact prefix, even without a registration period', () => {
+  const dates = (prefix, birth, marks = '', first = '') =>
+    core.checkPrefixDates(core.completeNumber(prefix + '123456'), marks, birth, first);
+  assert.equal(dates('A', '1983-03-27').birthMismatch, false);
+  assert.equal(dates('A', '1983-03-28').birthMismatch, true);
+  assert.equal(dates('F', '2026-07-27').birthMismatch, true);
+  assert.equal(dates('W', '2009-01-01').birthMismatch, false);
+  assert.equal(dates('W', '2009-01-02').birthMismatch, true);
+  assert.equal(dates('WX', '2009-01-02').birthMismatch, false);
+
+  // A contradictory first registration and a rejected symbol each leave independent checks available.
+  assert.deepEqual(dates('A', '1990-01-01', '', '1980-01'), { birthMismatch: true, firstMismatch: true });
+  for (const marks of ['AZB', 'Q']) {
+    assert.deepEqual(dates('A', '1990-01-01', marks, '2020-01'), { birthMismatch: false, firstMismatch: true });
+  }
 });
 
 test('checks commercial-code group width without authenticating a name', () => {
@@ -399,7 +416,7 @@ test('stars with missing or unusable dates stay unconfirmed without hiding indep
   assert.equal(symbolPassed(rows), true);
 });
 
-test('uses birth and first-issue series on their respective date fields and preserves other errors', () => {
+test('reports prefix cutoffs and first-issue periods on the relevant date fields and preserves other errors', () => {
   const findings = values => checkCardDetails(values, core, options);
   const field = (values, name) => findings(values).find(row => row.field === name);
   const y = { number: 'Y123456(9)', birth: '01-04-2005' };
@@ -410,6 +427,12 @@ test('uses birth and first-issue series on their respective date fields and pres
   assert.equal(field({ ...y, symbols: '* * *' }, 'birth').kind, 'ok');
   assert.equal(field({ ...y, birth: '31-03-2005' }, 'birth').kind, 'ok');
   const a = { number: 'A123456(3)', birth: '15-01-1990', first: '06-21' };
+  for (const locale of ['en', 'zh-HK']) {
+    const birth = checkCardDetails(a, core, { ...options, locale }).find(row => row.field === 'birth');
+    assert.equal(birth.kind, 'review');
+    assert.ok(birth.detail.includes('A') && birth.detail.includes('15-01-1990'));
+    assert.match(birth.detail, locale === 'en' ? /assigned/ : /編配/);
+  }
   assert.equal(field(a, 'first').kind, 'review');
   assert.match(field(a, 'first').detail, /2021-06/);
   assert.equal(field({ ...a, first: '06-1980' }, 'first').kind, 'issue');

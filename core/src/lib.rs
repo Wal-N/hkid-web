@@ -211,15 +211,16 @@ pub fn check_prefix_dates(
     birth_iso: &str,
     first_year_month: &str,
 ) -> String {
-    let suspicions = prefix_suspicions(
-        canonical_number,
-        normalized_symbols,
-        birth_iso,
-        first_year_month,
-    );
+    // Check each date independently so a first registration before birth cannot hide a prefix advisory.
+    let birth_mismatch = !birth_iso.is_empty()
+        && prefix_suspicions(canonical_number, normalized_symbols, birth_iso, "")
+            .contains(&HkidSuspicion::PrefixBirthDateMismatch);
+    let first_mismatch = !first_year_month.is_empty()
+        && prefix_suspicions(canonical_number, "", "", first_year_month)
+            .contains(&HkidSuspicion::PrefixFirstRegistrationMismatch);
     json!({
-        "birthMismatch": suspicions.contains(&HkidSuspicion::PrefixBirthDateMismatch),
-        "firstMismatch": suspicions.contains(&HkidSuspicion::PrefixFirstRegistrationMismatch),
+        "birthMismatch": birth_mismatch,
+        "firstMismatch": first_mismatch,
     })
     .to_string()
 }
@@ -233,24 +234,16 @@ fn prefix_suspicions(
     let Ok(number) = HkidNumber::parse_with_check_digit(canonical_number) else {
         return Vec::new();
     };
-    let Some(prefix) = number.defined_prefix() else {
+    let Ok(symbols) = normalized_symbols.parse() else {
         return Vec::new();
     };
-    let mut fields = HkidCardFields {
+    let fields = HkidCardFields {
         hkid_number: Some(number),
+        symbols,
+        date_of_birth: birth_iso.parse().ok(),
+        first_registration_year_month: first_year_month.parse().ok(),
         ..Default::default()
     };
-    // A series dates either birth registrations or first issues. Unrelated entries
-    // (including the registration date of a replacement card) cannot date the number.
-    if prefix.birth_registration_period().is_some() {
-        let Ok(symbols) = normalized_symbols.parse::<HkidSymbols>() else {
-            return Vec::new();
-        };
-        fields.symbols = symbols;
-        fields.date_of_birth = birth_iso.parse().ok();
-    } else {
-        fields.first_registration_year_month = first_year_month.parse().ok();
-    }
     HkidCard::new(fields)
         .map(|card| card.find_suspicions())
         .unwrap_or_default()
