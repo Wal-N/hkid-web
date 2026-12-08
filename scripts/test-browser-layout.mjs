@@ -316,6 +316,7 @@ export async function checkPrivacyMotion(browser, origin) {
   const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 900 } });
   try {
     await page.goto(new URL(pagePaths[1], origin).href);
+    await checkDisclosureMotion(page, '#about', 'a');
     await checkDisclosureMotion(page, '#privacy', 'a');
   } finally {
     await page.close();
@@ -1114,15 +1115,18 @@ export async function checkPortraitFooterContrast(browser, origin) {
           });
           assert.deepEqual(layout, { belowCard: true, roundedBackground: false, boxedBorder: false, shadow: 'none' },
             `${path} ${mode} ${viewport.width}x${viewport.height} footer placement and appearance`);
+          await page.locator('#about summary').click();
           await page.locator('#privacy summary').click();
           if (mode === 'validate') await page.locator('.github-link').hover();
           const ratios = await measureFooterContrast(page);
-          for (const key of ['stats-visitors', 'stats-generated', 'libraryLink', 'feedbackLink', 'privacy',
-            'privacyLocal', 'privacyAnalytics', 'privacyLink']) {
+          for (const key of ['stats-visitors', 'stats-generated', 'libraryLink', 'feedbackLink',
+            'about', 'aboutChecks', 'aboutSamples', 'aboutPackages',
+            'privacy', 'privacyLocal', 'privacyAnalytics', 'privacyLink']) {
             const ratio = ratios[key];
             assert.ok(ratio >= 4.5, `${path} ${mode} ${viewport.width}x${viewport.height} ${key}: ${ratio}:1`);
           }
           await page.locator('#privacy summary').click();
+          await page.locator('#about summary').click();
         }
       }
     } finally {
