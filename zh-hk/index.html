@@ -5,15 +5,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>香港身份證號碼驗證及生成器</title>
-  <meta name="description" content="生成香港身份證測試資料，亦可在瀏覽器內安全核對號碼格式、校驗碼、證件符號及登記日期，毋須上傳個人資料。">
+  <meta name="google-site-verification" content="ezjS1GVEq8dstPbXy7s4DkCRuq6BC5PqHJA57ugJ7FI">
+  <title>香港身份證號碼產生器及驗證工具｜HKID 生成器</title>
+  <meta name="description" content="生成香港身份證（HKID）測試資料、中英文姓名及中文電碼，亦可在瀏覽器內安全驗證身份證號碼格式、括號校驗碼（check digit）、證件符號及登記日期，毋須上傳個人資料。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HKID Web">
+  <meta property="og:title" content="香港身份證號碼產生器及驗證工具｜HKID 生成器">
+  <meta property="og:description" content="生成香港身份證（HKID）測試資料、中英文姓名及中文電碼，亦可在瀏覽器內安全驗證身份證號碼格式、括號校驗碼（check digit）、證件符號及登記日期，毋須上傳個人資料。">
+  <meta property="og:url" content="https://wal-n.github.io/hkid-web/zh-hk/">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:locale:alternate" content="en_HK">
   <link rel="canonical" href="https://wal-n.github.io/hkid-web/zh-hk/">
   <link rel="alternate" hreflang="en" href="https://wal-n.github.io/hkid-web/">
   <link rel="alternate" hreflang="zh-HK" href="https://wal-n.github.io/hkid-web/zh-hk/">
   <link rel="alternate" hreflang="x-default" href="https://wal-n.github.io/hkid-web/">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="/hkid-web/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/hkid-web/styles.css?v=site">
   <script type="module" src="/hkid-web/app.js?v=site"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "香港身份證號碼產生器及驗證工具",
+      "alternateName": ["香港身份證號碼驗證及生成器", "HKID Generator & Validator"],
+      "url": "https://wal-n.github.io/hkid-web/zh-hk/",
+      "inLanguage": "zh-HK",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "description": "生成香港身份證（HKID）測試資料、中英文姓名及中文電碼，亦可在瀏覽器內安全驗證身份證號碼格式、括號校驗碼（check digit）、證件符號及登記日期，毋須上傳個人資料。",
+      "isBasedOn": "https://github.com/Wal-N/hkid",
+      "sameAs": [
+        "https://github.com/Wal-N/hkid-web",
+        "https://github.com/Wal-N/hkid"
+      ]
+    }
+  </script>
 </head>
 <body data-mode="generate">
   <div id="top-edge" aria-hidden="true"></div>
@@ -277,6 +304,8 @@
       <span id="stats-generated" data-i18n="generatedPending">已生成 — 筆 HKID</span>
       <span class="stats-meta">
         <span aria-hidden="true">|</span>
+        <a class="library-link" href="https://github.com/Wal-N/hkid"><span data-i18n="libraryLink">HKID 工具庫</span></a>
+        <span class="stats-separator" aria-hidden="true">·</span>
         <a class="github-link" href="https://github.com/Wal-N/hkid-web">
           <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
           <span data-i18n="feedbackLink">建議及問題回報</span>

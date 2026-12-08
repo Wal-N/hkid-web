@@ -5,15 +5,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>Hong Kong Identity Card Checker &amp; Generator</title>
-  <meta name="description" content="Generate sample Hong Kong ID details. Check a number’s format and check digit, card symbols and registration dates in your browser without uploading personal data.">
+  <meta name="google-site-verification" content="ezjS1GVEq8dstPbXy7s4DkCRuq6BC5PqHJA57ugJ7FI">
+  <title>HKID Generator &amp; Validator – Hong Kong ID Card Checker</title>
+  <meta name="description" content="Generate sample HKID numbers and Hong Kong ID card details, or validate an HKID check digit, prefix, card symbols and registration dates locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HKID Web">
+  <meta property="og:title" content="HKID Generator &amp; Validator – Hong Kong ID Card Checker">
+  <meta property="og:description" content="Generate sample HKID numbers and Hong Kong ID card details, or validate an HKID check digit, prefix, card symbols and registration dates locally in your browser.">
+  <meta property="og:url" content="https://wal-n.github.io/hkid-web/">
+  <meta property="og:locale" content="en_HK">
+  <meta property="og:locale:alternate" content="zh_HK">
   <link rel="canonical" href="https://wal-n.github.io/hkid-web/">
   <link rel="alternate" hreflang="en" href="https://wal-n.github.io/hkid-web/">
   <link rel="alternate" hreflang="zh-HK" href="https://wal-n.github.io/hkid-web/zh-hk/">
   <link rel="alternate" hreflang="x-default" href="https://wal-n.github.io/hkid-web/">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="/hkid-web/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/hkid-web/styles.css?v=site">
   <script type="module" src="/hkid-web/app.js?v=site"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HKID Generator & Validator",
+      "alternateName": ["Hong Kong Identity Card Checker & Generator", "香港身份證號碼產生器及驗證工具"],
+      "url": "https://wal-n.github.io/hkid-web/",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "description": "Generate sample HKID numbers and Hong Kong ID card details, or validate an HKID check digit, prefix, card symbols and registration dates locally in your browser.",
+      "isBasedOn": "https://github.com/Wal-N/hkid",
+      "sameAs": [
+        "https://github.com/Wal-N/hkid-web",
+        "https://github.com/Wal-N/hkid"
+      ]
+    }
+  </script>
 </head>
 <body data-mode="generate">
   <div id="top-edge" aria-hidden="true"></div>
@@ -277,6 +304,8 @@
       <span id="stats-generated" data-i18n="generatedPending">HKIDs generated: —</span>
       <span class="stats-meta">
         <span aria-hidden="true">|</span>
+        <a class="library-link" href="https://github.com/Wal-N/hkid"><span data-i18n="libraryLink">HKID Utilities</span></a>
+        <span class="stats-separator" aria-hidden="true">·</span>
         <a class="github-link" href="https://github.com/Wal-N/hkid-web">
           <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
           <span data-i18n="feedbackLink">Feedback &amp; bug reports</span>

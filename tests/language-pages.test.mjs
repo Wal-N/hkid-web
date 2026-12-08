@@ -3,9 +3,11 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const site = 'https://wal-n.github.io/hkid-web/';
+const libraryRepo = 'https://github.com/Wal-N/hkid';
+const webRepo = 'https://github.com/Wal-N/hkid-web';
 const pages = [
-  { lang: 'en', path: '', title: 'Hong Kong Identity Card Checker & Generator', description: /sample.+check digit/i },
-  { lang: 'zh-HK', path: 'zh-hk/', title: '香港身份證號碼驗證及生成器', description: /測試資料.+安全.+校驗碼/ },
+  { lang: 'en', ogLocale: 'en_HK', path: '', title: 'HKID Generator & Validator – Hong Kong ID Card Checker', description: /sample.+HKID.+check digit/i },
+  { lang: 'zh-HK', ogLocale: 'zh_HK', path: 'zh-hk/', title: '香港身份證號碼產生器及驗證工具｜HKID 生成器', description: /HKID.+測試資料.+安全.+校驗碼/ },
 ];
 
 function attributes(source) {
@@ -22,7 +24,8 @@ test('language entry pages are discoverable and expose the same fields', async (
   for (const page of pages) {
     const html = await readFile(new URL('../' + page.path + 'index.html', import.meta.url), 'utf8');
     const elements = tags(html);
-    const head = tags(html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1]);
+    const headSource = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1];
+    const head = tags(headSource);
     const links = head.filter(tag => tag.tagName === 'link');
     const analytics = head[0];
     assert.deepEqual(analytics, {
@@ -34,13 +37,39 @@ test('language entry pages are discoverable and expose the same fields', async (
     ));
     assert.equal(loaders.length, 1);
     assert.equal(elements.find(tag => tag.tagName === 'html').lang, page.lang);
+    assert.equal(
+      head.find(tag => tag.tagName === 'meta' && tag.name === 'google-site-verification')?.content,
+      'ezjS1GVEq8dstPbXy7s4DkCRuq6BC5PqHJA57ugJ7FI',
+    );
     assert.equal(html.match(/<title\b[^>]*>(.*?)<\/title>/s)[1].trim().replaceAll('&amp;', '&'), page.title);
-    assert.match(head.find(tag => tag.tagName === 'meta' && tag.name === 'description')?.content ?? '', page.description);
+    const description = head.find(tag => tag.tagName === 'meta' && tag.name === 'description')?.content ?? '';
+    assert.match(description, page.description);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:type')?.content, 'website');
+    assert.equal(
+      head.find(tag => tag.tagName === 'meta' && tag.property === 'og:title')?.content?.replaceAll('&amp;', '&'),
+      page.title,
+    );
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:description')?.content, description);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:url')?.content, site + page.path);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:locale')?.content, page.ogLocale);
     assert.deepEqual(links.filter(link => link.rel === 'canonical').map(link => link.href), [site + page.path]);
+    assert.deepEqual(
+      links.filter(link => link.rel === 'icon').map(link => ({ href: link.href, type: link.type })),
+      [{ href: '/hkid-web/icon.svg', type: 'image/svg+xml' }],
+    );
     for (const version of pages) {
       assert.deepEqual(links.filter(link => link.rel === 'alternate' && link.hreflang === version.lang)
         .map(link => link.href), [site + version.path]);
     }
+    const structuredData = JSON.parse(
+      headSource.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)[1],
+    );
+    assert.equal(structuredData['@type'], 'WebApplication');
+    assert.equal(structuredData.url, site + page.path);
+    assert.equal(structuredData.inLanguage, page.lang);
+    assert.equal(structuredData.isBasedOn, libraryRepo);
+    assert.deepEqual(structuredData.sameAs, [webRepo, libraryRepo]);
+
     const other = pages.find(version => version.lang !== page.lang);
     const switcher = elements.find(tag => tag.id === 'locale-switch');
     assert.equal(switcher.tagName, 'a');
@@ -48,6 +77,8 @@ test('language entry pages are discoverable and expose the same fields', async (
     assert.equal(switcher.hreflang, other.lang);
     const visibleLanguage = html.match(/<span data-i18n="language">([^<]+)<\/span>/)[1];
     assert.ok(switcher['aria-label'].includes(visibleLanguage));
+    assert.deepEqual(elements.filter(tag => tag.tagName === 'a' && tag.class === 'library-link').map(tag => tag.href), [libraryRepo]);
+    assert.deepEqual(elements.filter(tag => tag.tagName === 'a' && tag.class === 'github-link').map(tag => tag.href), [webRepo]);
 
     const privacy = html.match(/<details id="privacy">([\s\S]*?)<\/details>/)[1];
     assert.match(privacy, /<summary>\s*<span data-i18n="privacy">[^<]+<\/span>\s*<\/summary>/);
@@ -72,4 +103,21 @@ test('language entry pages are discoverable and expose the same fields', async (
     structures.push({ fields: fields.sort(), labels: elements.map(tag => tag['data-i18n']).filter(Boolean).sort() });
   }
   assert.deepEqual(structures[0], structures[1]);
+});
+
+test('localized sitemap lists every entry page with matching hreflang alternates', async () => {
+  const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  const locs = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, loc]) => loc);
+  assert.deepEqual(locs, pages.map(page => site + page.path));
+  for (const [, block] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const alternates = Object.fromEntries(
+      Array.from(block.matchAll(/<xhtml:link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\/>/g),
+        ([, lang, href]) => [lang, href]),
+    );
+    assert.deepEqual(alternates, {
+      en: site,
+      'zh-HK': site + 'zh-hk/',
+      'x-default': site,
+    });
+  }
 });
