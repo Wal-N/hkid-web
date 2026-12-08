@@ -317,6 +317,7 @@ export async function checkPrivacyMotion(browser, origin) {
   try {
     await page.goto(new URL(pagePaths[1], origin).href);
     await checkDisclosureMotion(page, '#about', 'a');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await checkDisclosureMotion(page, '#privacy', 'a');
   } finally {
     await page.close();
