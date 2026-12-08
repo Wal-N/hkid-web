@@ -319,22 +319,23 @@ main { margin-top: 21px; }
   text-underline-offset: .18em;
 }
 .github-link:hover, .library-link:hover { color: var(--accent); }
-#privacy { margin: .25rem auto 0; max-width: 42rem; }
-#privacy summary {
+#about, #privacy { margin: .25rem auto 0; max-width: 42rem; }
+:is(#about, #privacy) summary {
   width: fit-content;
   margin: auto;
   padding: .25em .5em;
   cursor: pointer;
 }
-#privacy summary > span {
+:is(#about, #privacy) summary > span {
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.privacy-body { display: flow-root; text-align: start; }
-.privacy-body p { margin-block: .6em; }
-.privacy-body a { color: var(--accent); }
+.about-body, .privacy-body { display: flow-root; text-align: start; }
+.about-body span[data-i18n] { display: inline-block; }
+:is(.about-body, .privacy-body) p { margin-block: .6em; }
+:is(.about-body, .privacy-body) a { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  :is(#privacy, #generation-history, .history-entry)::details-content {
+  :is(#about, #privacy, #generation-history, .history-entry)::details-content {
     --disclosure-duration: 220ms;
     display: grid;
     grid-template-rows: 0fr;
@@ -344,12 +345,13 @@ main { margin-top: 21px; }
     visibility: hidden;
     transition: grid-template-rows var(--disclosure-duration) ease-out, visibility 0s linear var(--disclosure-duration);
   }
-  :is(#privacy, #generation-history, .history-entry)[open]::details-content {
+  :is(#about, #privacy, #generation-history, .history-entry)[open]::details-content {
     grid-template-rows: 1fr;
     visibility: visible;
     transition-delay: 0s;
   }
-  .privacy-body, #history-body, .history-entry-content { min-block-size: 0; }
+  .about-body, .privacy-body, #history-body, .history-entry-content { min-block-size: 0; }
+  #about:not([open]) > .about-body,
   #privacy:not([open]) > .privacy-body,
   #generation-history:not([open]) > #history-body,
   .history-entry:not([open]) > .history-entry-content { interactivity: inert; }

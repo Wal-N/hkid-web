@@ -2,6 +2,7 @@ export const publicFiles = [
   'index.html',
   'zh-hk/index.html',
   'icon.svg',
+  'og-card.png',
   'sitemap.xml',
   'styles.css',
   'app.js',

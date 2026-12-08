@@ -51,7 +51,18 @@ test('language entry pages are discoverable and expose the same fields', async (
     );
     assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:description')?.content, description);
     assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:url')?.content, site + page.path);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:image')?.content, site + 'og-card.png');
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:image:width')?.content, '1200');
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:image:height')?.content, '630');
+    assert.ok(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:image:alt')?.content?.length > 10);
     assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:locale')?.content, page.ogLocale);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.name === 'twitter:card')?.content, 'summary_large_image');
+    assert.equal(
+      head.find(tag => tag.tagName === 'meta' && tag.name === 'twitter:title')?.content?.replaceAll('&amp;', '&'),
+      page.title,
+    );
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.name === 'twitter:description')?.content, description);
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.name === 'twitter:image')?.content, site + 'og-card.png');
     assert.deepEqual(links.filter(link => link.rel === 'canonical').map(link => link.href), [site + page.path]);
     assert.deepEqual(
       links.filter(link => link.rel === 'icon').map(link => ({ href: link.href, type: link.type })),
@@ -66,6 +77,7 @@ test('language entry pages are discoverable and expose the same fields', async (
     );
     assert.equal(structuredData['@type'], 'WebApplication');
     assert.equal(structuredData.url, site + page.path);
+    assert.equal(structuredData.image, site + 'og-card.png');
     assert.equal(structuredData.inLanguage, page.lang);
     assert.equal(structuredData.isBasedOn, libraryRepo);
     assert.deepEqual(structuredData.sameAs, [webRepo, libraryRepo]);
@@ -79,6 +91,15 @@ test('language entry pages are discoverable and expose the same fields', async (
     assert.ok(switcher['aria-label'].includes(visibleLanguage));
     assert.deepEqual(elements.filter(tag => tag.tagName === 'a' && tag.class === 'library-link').map(tag => tag.href), [libraryRepo]);
     assert.deepEqual(elements.filter(tag => tag.tagName === 'a' && tag.class === 'github-link').map(tag => tag.href), [webRepo]);
+
+    const about = html.match(/<details id="about">([\s\S]*?)<\/details>/)[1];
+    assert.match(about, /<summary>\s*<span data-i18n="about">[^<]+<\/span>\s*<\/summary>/);
+    assert.deepEqual(tags(about).filter(tag => tag.tagName === 'a').map(tag => tag.href), [
+      'https://central.sonatype.com/artifact/io.github.wal-n/hkid-utils',
+      'https://crates.io/crates/hkid-utils',
+      'https://pypi.org/project/hkid-utils/',
+      libraryRepo,
+    ]);
 
     const privacy = html.match(/<details id="privacy">([\s\S]*?)<\/details>/)[1];
     assert.match(privacy, /<summary>\s*<span data-i18n="privacy">[^<]+<\/span>\s*<\/summary>/);

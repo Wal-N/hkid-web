@@ -17,8 +17,13 @@ const messages = {
     digitFormat: '校驗碼欄只可輸入一個數字（0 至 9）或字母 A，毋須括號。',
     numberFormat: '完整號碼由一至兩個英文字母、六位數字及一位校驗碼組成。校驗碼可為 0 至 9 或 A。',
     description: '生成香港身份證（HKID）測試資料、中英文姓名及中文電碼，亦可在瀏覽器內安全驗證身份證號碼格式、括號校驗碼（check digit）、證件符號及登記日期，毋須上傳個人資料。',
+    ogImageAlt: '香港身份證號碼產生器及驗證工具 – HKID 測試資料、中文電碼及校驗碼檢查',
     libraryLink: 'HKID 工具庫',
     feedbackLink: '建議及問題回報',
+    about: '關於身份證驗證及測試資料',
+    aboutChecks: '支援驗證香港身份證（HKID）號碼、模數 11 括號校驗碼（0–9 或 A）、單雙字母字頭（包括 2026 年 7 月 F 轉 L 新字頭）、登記日期及智能身份證符號（如 ***AZ）。',
+    aboutSamples: '生成欄位一致的 HKID 測試資料，對齊中文姓名、四位中文電碼、粵語拼音英文姓名及按年齡匹配的證件符號，並可匯出 CSV 或 Excel。',
+    aboutPackages: '開源 hkid-utils 套件：',
     privacy: '私隱及用量統計',
     privacyLocal: '生成的樣本會儲存在此瀏覽器。你輸入作驗證的資料只會暫存在記憶體中。兩者均不會上傳。',
     privacyAnalytics: '本網站使用 Google Analytics 4 統計網頁瀏覽次數和樣本生成次數。Google 可能會使用 Cookie 估算訪客人數。',
@@ -47,8 +52,13 @@ const messages = {
     digitFormat: 'The check digit field takes a single digit (0–9) or the letter A, without parentheses.',
     numberFormat: 'The number starts with one or two letters followed by six digits. The check digit is 0–9 or A.',
     description: 'Generate sample HKID numbers and Hong Kong ID card details, or validate an HKID check digit, prefix, card symbols and registration dates locally in your browser.',
+    ogImageAlt: 'HKID Generator & Validator – sample Hong Kong ID card details and check-digit validator',
     libraryLink: 'HKID Utilities',
     feedbackLink: 'Feedback & bug reports',
+    about: 'About HKID checks & test data',
+    aboutChecks: 'Validates Hong Kong Identity Card (HKID) numbers, modulo-11 check digits (0–9 or A), single- and double-letter prefixes (including the July 2026 F-to-L transition), registration dates and smart-card symbols such as ***AZ.',
+    aboutSamples: 'Generates consistent HKID test samples with matching Chinese names, four-digit Chinese Commercial Codes, Cantonese romanisation, age-appropriate symbols and CSV or Excel export.',
+    aboutPackages: 'Open-source hkid-utils packages:',
     privacy: 'Privacy and analytics',
     privacyLocal: 'Generated samples are saved in this browser. Details you enter for validation stay in memory while the page is open. Neither is uploaded.',
     privacyAnalytics: 'This site uses Google Analytics 4 to count page views and generated samples. Google may use cookies to estimate how many people visit.',
@@ -230,11 +240,15 @@ function renderLocale() {
   document.querySelector('meta[name="description"]').content = t('description');
   document.querySelector('link[rel="canonical"]').href = localePages[locale].href;
   const og = property => document.querySelector(`meta[property="${property}"]`);
+  const meta = name => document.querySelector(`meta[name="${name}"]`);
   if (og('og:title')) og('og:title').content = t('title');
   if (og('og:description')) og('og:description').content = t('description');
   if (og('og:url')) og('og:url').content = localePages[locale].href;
+  if (og('og:image:alt')) og('og:image:alt').content = t('ogImageAlt');
   if (og('og:locale')) og('og:locale').content = locale === 'zh-HK' ? 'zh_HK' : 'en_HK';
   if (og('og:locale:alternate')) og('og:locale:alternate').content = locale === 'zh-HK' ? 'en_HK' : 'zh_HK';
+  if (meta('twitter:title')) meta('twitter:title').content = t('title');
+  if (meta('twitter:description')) meta('twitter:description').content = t('description');
   for (const node of document.querySelectorAll('[data-i18n]')) {
     const key = node.dataset.i18n;
     const desktopHint = key === 'tapToCopy' && locale === 'en' && matchMedia('(pointer: fine)').matches;
@@ -694,11 +708,13 @@ for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
   window.addEventListener(type, trackTopPull, { passive: true });
 }
 
-const privacy = byId('privacy');
-privacy.addEventListener('toggle', () => {
-  // Keep the link out of keyboard navigation while the closing text is still visible.
-  privacy.querySelector('.privacy-body').inert = !privacy.open;
-});
+for (const [id, bodySelector] of [['about', '.about-body'], ['privacy', '.privacy-body']]) {
+  const disclosure = byId(id);
+  disclosure.addEventListener('toggle', () => {
+    // Keep links out of keyboard navigation while the closing text is still visible.
+    disclosure.querySelector(bodySelector).inert = !disclosure.open;
+  });
+}
 for (const segment of document.querySelectorAll('.glass-segment')) {
   const refractedFace = segment.querySelector('.segment-face').cloneNode(true);
   refractedFace.classList.add('segment-refraction');
