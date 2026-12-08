@@ -1,6 +1,8 @@
 export const publicFiles = [
   'index.html',
   'zh-hk/index.html',
+  'icon.svg',
+  'sitemap.xml',
   'styles.css',
   'app.js',
   'generation-history.js',

@@ -310,7 +310,7 @@ main { margin-top: 21px; }
   justify-content: center;
   gap: .125rem .6rem;
 }
-.github-link {
+.github-link, .library-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -318,7 +318,7 @@ main { margin-top: 21px; }
   color: inherit;
   text-underline-offset: .18em;
 }
-.github-link:hover { color: var(--accent); }
+.github-link:hover, .library-link:hover { color: var(--accent); }
 #privacy { margin: .25rem auto 0; max-width: 42rem; }
 #privacy summary {
   width: fit-content;

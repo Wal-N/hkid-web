@@ -1117,7 +1117,7 @@ export async function checkPortraitFooterContrast(browser, origin) {
           await page.locator('#privacy summary').click();
           if (mode === 'validate') await page.locator('.github-link').hover();
           const ratios = await measureFooterContrast(page);
-          for (const key of ['stats-visitors', 'stats-generated', 'feedbackLink', 'privacy',
+          for (const key of ['stats-visitors', 'stats-generated', 'libraryLink', 'feedbackLink', 'privacy',
             'privacyLocal', 'privacyAnalytics', 'privacyLink']) {
             const ratio = ratios[key];
             assert.ok(ratio >= 4.5, `${path} ${mode} ${viewport.width}x${viewport.height} ${key}: ${ratio}:1`);
