@@ -19,9 +19,20 @@ before(async () => {
 after(() => new Promise(resolve => site.close(resolve)));
 
 const entries = [
-  { lang: 'en', path: '/hkid-web/', width: 1280 },
-  { lang: 'zh-HK', path: '/hkid-web/zh-hk/', width: 390 },
+  { lang: 'en', path: '/hkid-web/', width: 1280, title: 'HKID Generator & Validator' },
+  { lang: 'zh-HK', path: '/hkid-web/zh-hk/', width: 390, title: '香港身份證號碼產生器及驗證工具' },
 ];
+
+async function expectPageMetadata(page, entry) {
+  await expect(page).toHaveTitle(entry.title);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', entry.title);
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', entry.title);
+  const app = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(app.name, entry.title);
+  assert.equal(app.inLanguage, entry.lang);
+  assert.equal(new URL(app.url).pathname, entry.path);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', app.description);
+}
 
 async function expectResultMark(message, kind) {
   await expect(message).toHaveClass(/\bresult-message\b/);
@@ -691,6 +702,14 @@ async function exerciseTools(browser, entry, other) {
     const sample = await number.textContent();
     const initialSummary = await summary.textContent();
     await expect(page.locator('html')).toHaveAttribute('lang', entry.lang);
+    await expectPageMetadata(page, entry);
+    const iconSize = await page.locator('link[rel="icon"][type="image/png"]').evaluate(async link => {
+      const icon = new Image();
+      icon.src = link.href;
+      await icon.decode();
+      return [icon.naturalWidth, icon.naturalHeight];
+    });
+    assert.deepEqual(iconSize, [96, 96]);
     await expect(dateFormats).toHaveText(formatLabels[entry.lang]);
     if (entry.lang === 'zh-HK') {
       const wrappedDateLabels = await dateFormats.evaluateAll(formats => formats
@@ -739,6 +758,7 @@ async function exerciseTools(browser, entry, other) {
     await page.locator('#locale-switch').click();
     await expect(page).toHaveURL(origin + other.path);
     await expect(page.locator('html')).toHaveAttribute('lang', other.lang);
+    await expectPageMetadata(page, other);
     await expect(input).toHaveValue('BC987654');
     await expect(result).toHaveAttribute('data-status', 'missing');
     await page.locator('#tab-generate').click();
@@ -748,6 +768,7 @@ async function exerciseTools(browser, entry, other) {
     await expect(summary).not.toHaveText(initialSummary);
     await page.goBack();
     await expect(summary).toHaveText(initialSummary);
+    await expectPageMetadata(page, entry);
     await page.locator('#regenerate').click();
     await expect(page.locator('#live-feedback')).toHaveText(entry.lang === 'en' ? 'New test sample generated' : '已生成測試樣本');
     const nextNumber = await number.textContent();

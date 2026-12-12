@@ -6,8 +6,8 @@ const site = 'https://wal-n.github.io/hkid-web/';
 const libraryRepo = 'https://github.com/Wal-N/hkid';
 const webRepo = 'https://github.com/Wal-N/hkid-web';
 const pages = [
-  { lang: 'en', ogLocale: 'en_HK', path: '', title: 'HKID Generator & Validator – Hong Kong ID Card Checker', description: /sample.+HKID.+check digit/i },
-  { lang: 'zh-HK', ogLocale: 'zh_HK', path: 'zh-hk/', title: '香港身份證號碼產生器及驗證工具｜HKID 生成器', description: /HKID.+測試資料.+安全.+校驗碼/ },
+  { lang: 'en', ogLocale: 'en_HK', path: '', title: 'HKID Generator & Validator', description: /sample Hong Kong ID card.+check digit.+browser/i },
+  { lang: 'zh-HK', ogLocale: 'zh_HK', path: 'zh-hk/', title: '香港身份證號碼產生器及驗證工具', description: /HKID.+測試資料.+校驗碼.+毋須上傳/ },
 ];
 
 function attributes(source) {
@@ -45,6 +45,7 @@ test('language entry pages are discoverable and expose the same fields', async (
     const description = head.find(tag => tag.tagName === 'meta' && tag.name === 'description')?.content ?? '';
     assert.match(description, page.description);
     assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:type')?.content, 'website');
+    assert.equal(head.find(tag => tag.tagName === 'meta' && tag.property === 'og:site_name')?.content, 'HKID Web');
     assert.equal(
       head.find(tag => tag.tagName === 'meta' && tag.property === 'og:title')?.content?.replaceAll('&amp;', '&'),
       page.title,
@@ -65,8 +66,11 @@ test('language entry pages are discoverable and expose the same fields', async (
     assert.equal(head.find(tag => tag.tagName === 'meta' && tag.name === 'twitter:image')?.content, site + 'og-card.png');
     assert.deepEqual(links.filter(link => link.rel === 'canonical').map(link => link.href), [site + page.path]);
     assert.deepEqual(
-      links.filter(link => link.rel === 'icon').map(link => ({ href: link.href, type: link.type })),
-      [{ href: '/hkid-web/icon.svg', type: 'image/svg+xml' }],
+      links.filter(link => link.rel === 'icon').map(({ href, type, sizes }) => ({ href, type, sizes })),
+      [
+        { href: '/hkid-web/icon.png', type: 'image/png', sizes: '96x96' },
+        { href: '/hkid-web/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+      ],
     );
     for (const version of pages) {
       assert.deepEqual(links.filter(link => link.rel === 'alternate' && link.hreflang === version.lang)
@@ -76,6 +80,8 @@ test('language entry pages are discoverable and expose the same fields', async (
       headSource.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)[1],
     );
     assert.equal(structuredData['@type'], 'WebApplication');
+    assert.equal(structuredData.name, page.title);
+    assert.equal(structuredData.description, description);
     assert.equal(structuredData.url, site + page.path);
     assert.equal(structuredData.image, site + 'og-card.png');
     assert.equal(structuredData.inLanguage, page.lang);
@@ -83,6 +89,7 @@ test('language entry pages are discoverable and expose the same fields', async (
     assert.deepEqual(structuredData.sameAs, [webRepo, libraryRepo]);
 
     const other = pages.find(version => version.lang !== page.lang);
+    assert.equal(structuredData.alternateName, other.title);
     const switcher = elements.find(tag => tag.id === 'locale-switch');
     assert.equal(switcher.tagName, 'a');
     assert.equal(new URL(switcher.href, site + page.path).href, site + other.path);

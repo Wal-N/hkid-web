@@ -7,7 +7,7 @@ let publicStats;
 
 const messages = {
   'zh-HK': {
-    title: '香港身份證號碼產生器及驗證工具｜HKID 生成器', language: 'English', switchLabel: 'Switch to English',
+    title: '香港身份證號碼產生器及驗證工具', language: 'English', switchLabel: 'Switch to English',
     tabsLabel: '工具', generate: '生成', validate: '驗證', sample: '香港身份證資料範例',
     enterNumber: '輸入香港身份證號碼',
     standardMethod: '改用完整號碼', partsMethod: '分開輸入',
@@ -16,7 +16,7 @@ const messages = {
     bodyFormat: '號碼主體由一至兩個英文字母及六位數字組成。',
     digitFormat: '校驗碼欄只可輸入一個數字（0 至 9）或字母 A，毋須括號。',
     numberFormat: '完整號碼由一至兩個英文字母、六位數字及一位校驗碼組成。校驗碼可為 0 至 9 或 A。',
-    description: '生成香港身份證（HKID）測試資料、中英文姓名及中文電碼，亦可在瀏覽器內安全驗證身份證號碼格式、括號校驗碼（check digit）、證件符號及登記日期，毋須上傳個人資料。',
+    description: '產生香港身份證（HKID）測試資料，或在瀏覽器內核對號碼格式、校驗碼、證件符號及登記日期。毋須上傳個人資料。',
     ogImageAlt: '香港身份證號碼產生器及驗證工具 – HKID 測試資料、中文電碼及校驗碼檢查',
     libraryLink: 'HKID 工具庫',
     feedbackLink: '建議及問題回報',
@@ -42,7 +42,7 @@ const messages = {
     calculated: '計算值', expectedDigitOnly: '校驗碼欄只應填寫',
   },
   en: {
-    title: 'HKID Generator & Validator – Hong Kong ID Card Checker', language: '繁中', switchLabel: '切換至繁中',
+    title: 'HKID Generator & Validator', language: '繁中', switchLabel: '切換至繁中',
     tabsLabel: 'Tools', generate: 'Generate', validate: 'Validate', sample: 'Sample Hong Kong ID details',
     enterNumber: 'Enter a Hong Kong ID number',
     standardMethod: 'Use full number', partsMethod: 'Enter separately',
@@ -51,7 +51,7 @@ const messages = {
     bodyFormat: 'The number body consists of one or two letters followed by six digits.',
     digitFormat: 'The check digit field takes a single digit (0–9) or the letter A, without parentheses.',
     numberFormat: 'The number starts with one or two letters followed by six digits. The check digit is 0–9 or A.',
-    description: 'Generate sample HKID numbers and Hong Kong ID card details, or validate an HKID check digit, prefix, card symbols and registration dates locally in your browser.',
+    description: 'Generate sample Hong Kong ID card details for testing. Validate check digits, prefixes, card symbols and registration dates in your browser.',
     ogImageAlt: 'HKID Generator & Validator – sample Hong Kong ID card details and check-digit validator',
     libraryLink: 'HKID Utilities',
     feedbackLink: 'Feedback & bug reports',
@@ -235,6 +235,7 @@ function renderControls() {
 }
 
 function renderLocale() {
+  const otherLocale = locale === 'en' ? 'zh-HK' : 'en';
   document.documentElement.lang = locale;
   document.title = t('title');
   document.querySelector('meta[name="description"]').content = t('description');
@@ -249,6 +250,16 @@ function renderLocale() {
   if (og('og:locale:alternate')) og('og:locale:alternate').content = locale === 'zh-HK' ? 'en_HK' : 'zh_HK';
   if (meta('twitter:title')) meta('twitter:title').content = t('title');
   if (meta('twitter:description')) meta('twitter:description').content = t('description');
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  if (schema) {
+    const app = JSON.parse(schema.textContent);
+    if (app.inLanguage !== locale) {
+      schema.textContent = JSON.stringify({
+        ...app, inLanguage: locale, url: localePages[locale].href,
+        name: t('title'), alternateName: messages[otherLocale].title, description: t('description'),
+      });
+    }
+  }
   for (const node of document.querySelectorAll('[data-i18n]')) {
     const key = node.dataset.i18n;
     const desktopHint = key === 'tapToCopy' && locale === 'en' && matchMedia('(pointer: fine)').matches;
@@ -258,7 +269,6 @@ function renderLocale() {
     const format = node.dataset.format;
     node.textContent = locale === 'zh-HK' ? `（${chineseDateFormats[format]}）` : ` (${format})`;
   }
-  const otherLocale = locale === 'en' ? 'zh-HK' : 'en';
   localeSwitch.lang = otherLocale;
   localeSwitch.hreflang = otherLocale;
   localeSwitch.pathname = localePages[otherLocale].pathname;
